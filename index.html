@@ -1,0 +1,119 @@
+<!-- Built by @frenkiofficial — https://github.com/frenkiofficial -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Email Writer — Write better emails in seconds</title>
+  <meta name="description" content="Generate professional emails in seconds: follow-ups, introductions, apologies, proposals and more. Pick a purpose, a tone and a length — copy and send.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div>
+        <h1>AI Email Writer</h1>
+        <p class="tagline">Professional emails in seconds — pick a purpose, a tone, and let the draft write itself.</p>
+      </div>
+      <span class="badge">100% client-side · No sign-up · No data leaves your browser</span>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <section class="card form-card" aria-label="Email details">
+      <h2>Your email</h2>
+
+      <label class="field">
+        <span class="field-label">Purpose</span>
+        <select id="ewPurpose"></select>
+        <span class="hint" id="ewPurposeHint"></span>
+      </label>
+
+      <fieldset class="field">
+        <legend class="field-label">Tone</legend>
+        <div class="pill-row">
+          <button type="button" class="tone-pill" data-tone="formal">Formal</button>
+          <button type="button" class="tone-pill" data-tone="friendly">Friendly</button>
+          <button type="button" class="tone-pill" data-tone="persuasive">Persuasive</button>
+          <button type="button" class="tone-pill" data-tone="direct">Short &amp; direct</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend class="field-label">Length</legend>
+        <div class="seg-row">
+          <button type="button" class="length-seg" data-length="short">Short</button>
+          <button type="button" class="length-seg" data-length="medium">Medium</button>
+          <button type="button" class="length-seg" data-length="detailed">Detailed</button>
+        </div>
+      </fieldset>
+
+      <label class="field">
+        <span class="field-label">Recipient name</span>
+        <input type="text" id="ewRecipient" placeholder="e.g. Sarah" autocomplete="off">
+      </label>
+
+      <div class="field-row">
+        <label class="field">
+          <span class="field-label">Your name</span>
+          <input type="text" id="ewSenderName" placeholder="e.g. Alex Morgan" autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="field-label">Your role</span>
+          <input type="text" id="ewSenderRole" placeholder="e.g. Account Manager" autocomplete="off">
+        </label>
+      </div>
+
+      <label class="field">
+        <span class="field-label">Key points <span class="field-note">— one per line</span></span>
+        <textarea id="ewPoints" rows="4" placeholder="What the demo went well&#10;Your team asked about onboarding&#10;The pilot can start next Monday"></textarea>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Offer / call to action <span class="field-note">— optional</span></span>
+        <input type="text" id="ewOffer" placeholder="e.g. a 20-minute call on Thursday" autocomplete="off">
+      </label>
+
+      <div class="actions">
+        <button type="button" class="btn primary" id="ewGenerate">Generate email</button>
+        <button type="button" class="btn" id="ewExample">Fill example</button>
+        <button type="button" class="btn ghost" id="ewClear">Clear</button>
+      </div>
+    </section>
+
+    <section class="card output-card" aria-label="Generated email">
+      <div class="output-head">
+        <h2>Subject lines</h2>
+        <button type="button" class="btn small" id="ewSubjectCopy" disabled>Copy subject</button>
+      </div>
+      <p class="hint">Tap a subject to select it — the selected one is what gets copied.</p>
+      <div id="ewSubjects" class="subject-list"></div>
+
+      <div class="output-head output-head-body">
+        <h2>Email body</h2>
+        <span class="word-count" id="ewWordCount"></span>
+        <button type="button" class="btn small" id="ewBodyCopy" disabled>Copy email</button>
+      </div>
+      <pre id="ewBody" class="email-body">Your email will appear here. Fill in the details on the left and press Generate.</pre>
+    </section>
+  </main>
+
+  <section class="wrap">
+    <div class="card history-card">
+      <div class="output-head">
+        <h2>Draft history</h2>
+        <button type="button" class="btn small ghost" id="ewClearHistory">Clear history</button>
+      </div>
+      <p class="hint" id="ewHistoryEmpty">Nothing yet — your generated drafts will show up here. They are stored only in this browser.</p>
+      <div id="ewHistory" class="history-list"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>Built by <a href="https://github.com/frenkiofficial" target="_blank" rel="noopener">@frenkiofficial</a></p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
